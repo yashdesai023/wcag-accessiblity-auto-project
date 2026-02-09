@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en"> <!-- PASS: Lang attribute exists -->
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inaccessible Test Page</title>
+    <style>
+        body { font-family: sans-serif; padding: 20px; }
+        .bad-contrast {
+            background-color: white;
+            color: #ccc; /* FAIL: Low contrast (1.6:1) */
+            padding: 10px;
+        }
+        .btn-blue {
+            background-color: blue;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+        }
+        /* FAIL: Outline removed without replacement */
+        button:focus { outline: none; } 
+    </style>
+</head>
+<body>
+    <h1>Accessibility Test Target</h1>
+    <p>This page contains intentional WCAG violations for automated testing verification.</p>
+
+    <section>
+        <h2>1. Color Contrast Issues</h2>
+        <div class="bad-contrast">
+            This text is very hard to read (Low Contrast).
+        </div>
+    </section>
+
+    <section>
+        <h2>2. Image Issues</h2>
+        <!-- FAIL: Missing alt attribute -->
+        <img src="https://via.placeholder.com/150" />
+        <br>
+        <!-- PASS: Decorative image -->
+        <img src="https://via.placeholder.com/50" alt="" />
+    </section>
+
+    <section>
+        <h2>3. Form Issues</h2>
+        <!-- FAIL: Input missing label -->
+        <input type="text" placeholder="Enter your email (No Label)" />
+        <br><br>
+        <!-- PASS: Input with label -->
+        <label for="name">Name:</label>
+        <input type="text" id="name" />
+    </section>
+
+    <section>
+        <h2>4. Button Issues</h2>
+        <!-- FAIL: Empty button (no accessible name) -->
+        <button class="btn-blue"></button>
+        <br><br>
+        <!-- PASS: Labeled button -->
+        <button class="btn-blue">Submit Order</button>
+    </section>
+
+</body>
+</html>
