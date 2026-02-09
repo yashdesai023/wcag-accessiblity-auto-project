@@ -99,8 +99,8 @@ Developers can check their work locally before committing.
 Clone the repository and install dependencies:
 
 ```bash
-git clone https://github.com/your-repo/wcag-accessibility-auto-project.git
-cd wcag-accessibility-auto-project
+git clone https://github.com/yashdesai023/wcag-accessiblity-auto-project.git
+cd wcag-accessiblity-auto-project
 npm install
 ```
 
